@@ -1,0 +1,68 @@
+//------------------------------------------------------------------------------
+// TIPOGRAFÍA
+//------------------------------------------------------------------------------
+@use './../mixins/media-queries' as *;
+//------------------------------------------------------------------------------
+
+:root {
+
+    --content-font-family: 'Segoe UI', sans-serif, -apple-system, BlinkMacSystemFont, Roboto, 'Noto Sans';
+    --title-font-family: 'Trebuchet MS', Verdana, sans-serif, 'SF Pro Text', 'Noto Sans', Roboto;
+    --code-font-family: Consolas, ui-monospace, monospace, Monaco, Menlo;
+
+    // Tamaños de fuentes deafult
+
+    --small-font-size: .8rem;
+    --default-font-size: 1rem;
+    --large-font-size: 1.2rem;
+    --larger-font-size: 2rem;
+    --largest-font-size: 4rem;
+
+    // Peso
+
+    --thin-font-weight: 300;
+    --normal-font-weight: 400;
+    --bold-font-weight: 500;
+    --bolder-font-weight: 600;
+    --boldest-font-weight: 800;
+}
+//------------------------------------------------------------------------------
+:root {
+    @include mq('mobile-sm') {
+        --small-font-size: .8rem;
+        --default-font-size: 1rem;
+        --large-font-size: 1.2rem;
+    }
+    @include mq('mobile-md') {
+        --small-font-size: .6rem;
+        --default-font-size: .8rem;
+        --large-font-size: 1rem;
+    }
+    @include mq('desktop') {
+        --small-font-size: .8rem;
+        --default-font-size: 1rem;
+        --large-font-size: 1.2rem;
+    }
+    @include mq('desktop-lg') {
+        --small-font-size: .8rem;
+        --default-font-size: 1rem;
+        --large-font-size: 1.2rem;
+    }
+    @include mq('desktop-xl') {
+        --small-font-size: 1.2rem;
+        --default-font-size: 1.6rem;
+        --large-font-size: 2rem;
+    }    
+    @include mq('short-wide') {
+        --small-font-size: .8rem;
+        --default-font-size: 1rem;
+        --large-font-size: 1.2rem;
+    }
+    @include mq('mobile-landscape') {
+        --small-font-size: .8rem;
+        --default-font-size: 1rem;
+        --large-font-size: 1.2rem;
+    }    
+}
+//------------------------------------------------------------------------------
+

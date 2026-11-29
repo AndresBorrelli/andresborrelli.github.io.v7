@@ -1,0 +1,79 @@
+@use './../abstracts/mixins/media-queries' as *;
+//------------------------------------------------------------------------------
+// <div class="media-display">Media:</div>
+//------------------------------------------------------------------------------
+
+.media-display {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    display: flex;
+    align-items: center;
+    background-color: rgba(5, 105, 246, 0.25);
+    color: white;
+    padding: 10px;
+    font-size: 1rem;
+    z-index: 99999;
+    &::after {
+        content: 'default';
+        padding-left: .5rem;
+    }
+}
+
+//------------------------------------------------------------------------------
+@include mq('mobile-sm') {
+    .media-display {
+        &::after {
+            content: 'mobile-sm';
+        }
+    }
+}
+//------------------------------------------------------------------------------
+@include mq('mobile-md') {
+    .media-display {
+        &::after {
+            content: 'mobile-md';
+        }
+    }
+}
+//------------------------------------------------------------------------------
+@include mq('desktop') {
+    .media-display {
+        &::after {
+            content: 'desktop';
+        }
+    }
+}
+//------------------------------------------------------------------------------
+@include mq('desktop-lg') {
+    .media-display {
+        &::after {
+            content: 'desktop-lg';
+        }
+    }
+}
+//------------------------------------------------------------------------------
+@include mq('desktop-xl') {
+    .media-display {
+        &::after {
+            content: 'desktop-xl';
+        }
+    }
+}
+//------------------------------------------------------------------------------
+@include mq('mobile-landscape') {
+    .media-display {
+        &::after {
+            content: 'mobile-landscape';
+        }
+    }
+}
+//------------------------------------------------------------------------------
+@include mq('short-wide') {
+    .media-display {
+        &::after {
+            content: 'short-wide';
+        }
+    }
+}
+//------------------------------------------------------------------------------

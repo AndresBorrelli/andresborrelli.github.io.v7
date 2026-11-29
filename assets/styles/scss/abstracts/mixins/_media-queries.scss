@@ -1,0 +1,81 @@
+//------------------------------------------------------------------------------
+//
+//------------------------------------------------------------------------------
+@use "sass:list";
+@use "sass:map";
+//------------------------------------------------------------------------------
+// Escalas en rem (asumiendo 1rem = 16px)
+$bp-sm: 30rem;     // 480px
+$bp-md: 48rem;     // 768px
+$bp-lg: 64rem;     // 1024px
+$bp-xl: 80rem;     // 1280px
+$bp-2xl: 90rem;    // 1440px
+
+$bp-landscape-min-w: 37.5rem;  // 600px
+$bp-landscape-max-w: 60rem;    // 960px
+$bp-landscape-max-h: 31.25rem; // 500px (ajustable según qué consideres landscape)
+$bp-short-h: 42.1875rem;       // 675px (viewports bajos / escalas altas)
+//------------------------------------------------------------------------------
+$mq-registry: (
+  "mobile-sm": (
+    query: "screen and (min-width: #{$bp-sm})",
+    wrap-hover: false
+  ),
+  "mobile-md": (
+    query: "screen and (min-width: #{$bp-md})",
+    wrap-hover: false
+  ),
+  "desktop": (
+    query: "screen and (min-width: #{$bp-lg})",
+    wrap-hover: false
+  ),
+  "desktop-lg": (
+    query: "screen and (min-width: #{$bp-xl})",
+    wrap-hover: false
+  ),
+  "desktop-xl": (
+    query: "screen and (min-width: #{$bp-2xl})",
+    wrap-hover: false
+  ),
+  "mobile-landscape": (
+    query: "screen and (orientation: landscape) and (min-width: #{$bp-landscape-min-w}) and (max-width: #{$bp-landscape-max-w}) and (max-height: #{$bp-landscape-max-h})",
+    wrap-hover: false
+  ),
+  "short-wide": (
+    query: "screen and (min-width: #{$bp-md}) and (max-height: #{$bp-short-h})",
+    wrap-hover: false
+  ),
+  "device-hover": (
+    query: "(hover: hover) and (pointer: fine)",
+    wrap-hover: true
+  )
+);
+//------------------------------------------------------------------------------
+@mixin mq($names...) {
+  
+  @if list.length($names) == 0 {
+    @error "Indica al menos un breakpoint en mq(). Disponibles: #{map.keys($mq-registry)}.";
+  }
+
+  @each $name in $names {
+    $config: map.get($mq-registry, $name);
+
+    @if not $config {
+      @error "Breakpoint `#{$name}` no definido en $mq-registry. Disponibles: #{map.keys($mq-registry)}.";
+    }
+
+    $query: map.get($config, "query");
+    $wrap-hover: map.get($config, "wrap-hover");
+
+    @media #{$query} {
+      @if $wrap-hover {
+        &:hover {
+          @content;
+        }
+      } @else {
+        @content;
+      }
+    }
+  }
+}
+//------------------------------------------------------------------------------

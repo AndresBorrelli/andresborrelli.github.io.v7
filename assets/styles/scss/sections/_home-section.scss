@@ -1,0 +1,46 @@
+//------------------------------------------------------------------------------
+// Estilos para sección Home
+//------------------------------------------------------------------------------
+@use './../abstracts/mixins/media-queries' as *;
+@use './../abstracts/mixins/effects' as *;
+//------------------------------------------------------------------------------
+section.home-section .section-content {
+    .photo-area {
+        height: 50svh;
+        width: 30svw;
+        border: 1px solid red;
+        .photo-container {
+            border: 1px solid blue;
+            height: clamp(330px, 100%, 100%);
+            width: clamp(200px, 100%, 100%);
+            grid-area: photo;
+            background-color: aqua;
+            background-image: url('./../../images/andresborrelli.png');
+            background-origin: border-box;
+            background-repeat: no-repeat;
+            background-position: center center;
+            background-size: cover ;
+        }
+    }
+    .name-area {
+        grid-area: name;
+    }
+    .title-area {
+        grid-area: title;
+    }
+    .intro-area {
+        grid-area: intro;
+    }
+    .in-area {
+        grid-area: in;
+        text-align: center;
+    }
+    .cv-area {
+        grid-area: cv;
+        text-align: center;
+    }
+    .next-area {
+        grid-area: next;
+        text-align: right;
+    }    
+}
