@@ -2,16 +2,68 @@
 // Estilos para el footer de la página
 //------------------------------------------------------------------------------
 @use './../abstracts/mixins/media-queries' as *;
+
 //------------------------------------------------------------------------------
 footer.main-footer {
-    .main-footer-content {
-        
+    display: grid;
+    grid-template-columns: auto 1fr;
+    padding: var(--sm-gap);
+    background-color: var(--neutral-1000);
+    .footer-brand-block {
+        flex-grow: 1;
+        height: var(--header-height);
+        display: flex;
+        flex-flow: column nowrap;
+        justify-content: center;
+
+        .brand-name,
+        .brand-title {
+            font-family: var(--title-fonts-family);
+            font-size: var(--normal-font-size);
+            font-weight: var(--bold-font-weight);
+            color: var(--neutral-300);
+        }
+        .brand-title {
+            font-size: var(--small-font-size);
+            font-weight: var(--thin-font-weight);
+        }
+    }
+    .footer-nav-items {
+        display: flex;
+        flex-flow: column nowrap;
+        gap: var(--sm-gap);
+        border-left: 1px solid var(--neutral-300);
+        padding: var(--sm-gap);
+        .footer-nav-items-title {
+            font-size: var(--title-font-size);
+            font-weight: var(--bold-font-weight);
+            font-weight: var(--normal-font-weight); 
+            color: var(--neutral-200); 
+        }
+        .footer-nav-item {
+            font-size: var(--default-font-size);
+            font-weight: var(--normal-font-weight);
+            color: var(--neutral-300);
+        }
+    }
+    .footer-notes {
+        flex: 1 0 100%;
+        display: flex;
+        flex-flow: row wrap;
+        gap: var(--sm-gap);
+        font-family: var(--default-fonts-family);
+        font-size: var(--small-font-size);
+        font-weight: var(--normal-font-weight);
+        color: var(--neutral-300);
+        .cookies-notes {
+            flex: 1 0 100%;
+        }
     }
 }
+
 //------------------------------------------------------------------------------
 footer.main-footer {
-    .main-footer-content {
-        
-    }
+    .main-footer-content {}
 }
+
 //------------------------------------------------------------------------------

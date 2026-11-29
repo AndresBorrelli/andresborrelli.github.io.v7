@@ -2,6 +2,7 @@
 // Estilos para el header de la página
 //------------------------------------------------------------------------------
 @use './../abstracts/mixins/media-queries' as *;
+@use './../abstracts/mixins/effects' as *;
 
 //------------------------------------------------------------------------------
 .main-header .brand-block {
@@ -99,6 +100,10 @@
         font-weight: var(--bold-font-weight);
         font-size: var(--larger-font-size);
         color: var(--neutral-900);
+        &.active {
+            @include left-dotted;
+            color: orangered;
+        }
     }
 }
 //------------------------------------------------------------------------------
@@ -145,7 +150,6 @@
         padding: 0;
         background: transparent;
         white-space: nowrap;
-        /* Evita que los textos de los links se partan o bajen */
         opacity: 1;
         transform: none;
         visibility: visible;
@@ -161,7 +165,10 @@
         color: var(--neutral-1300) !important;
         &:hover {
             color: var(--neutral-900) !important;
-        }        
+        }
+        &.active {
+            color: rgb(47, 161, 255) !important;
+        }                
     }
 
     .lang-toggle {

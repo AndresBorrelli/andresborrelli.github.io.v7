@@ -563,6 +563,22 @@ body {
   font-size: var(--larger-font-size);
   color: var(--neutral-900);
 }
+.nav-items .nav-item.active {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.nav-items .nav-item.active:before {
+  content: " ";
+  display: inline-block;
+  height: 8px;
+  width: 8px;
+  border-radius: 50%;
+  background-color: red;
+}
+.nav-items .nav-item.active {
+  color: orangered;
+}
 
 @media (prefers-reduced-motion: reduce) {
   .nav-items {
@@ -600,7 +616,6 @@ body {
     padding: 0;
     background: transparent;
     white-space: nowrap;
-    /* Evita que los textos de los links se partan o bajen */
     opacity: 1;
     transform: none;
     visibility: visible;
@@ -617,6 +632,9 @@ body {
   .nav-item:hover {
     color: var(--neutral-900) !important;
   }
+  .nav-item.active {
+    color: rgb(47, 161, 255) !important;
+  }
   .lang-toggle {
     grid-column: 3;
     grid-row: 1;
@@ -625,7 +643,100 @@ body {
   }
 }
 section.main-section {
-  scroll-margin-top: var(--header-height);
+  padding: var(--header-height) var(--sm-gap) 0 var(--sm-gap);
+  min-height: 100svh;
+}
+section.main-section .section-header {
+  display: flex;
+  flex-flow: row wrap;
+  justify-content: space-between;
+  align-items: center;
+}
+section.main-section .section-header .section-title {
+  font-family: var(--title-font-family);
+  font-size: var(--larger-font-size);
+  font-weight: var(--bold-font-weight);
+  color: var(--neutral-1300);
+  display: flex;
+  align-items: center;
+  gap: var(--sm-gap);
+}
+section.main-section .section-header .section-title:before {
+  content: " ";
+  height: 1.4em;
+  width: 6px;
+  background-color: var(--accent-700);
+  border-radius: 3px;
+}
+section.main-section .section-header .section-kicker {
+  font-family: var(--code-font-family);
+  font-size: var(--normal-font-size);
+  font-weight: var(--thin-font-weight);
+  color: var(--neutral-800);
+}
+section.main-section .section-header .section-deck {
+  flex: 1 0 100%;
+  justify-self: end;
+  font-family: var(--code-font-family);
+  font-size: var(--small-font-size);
+  font-weight: var(--thin-font-weight);
+  color: var(--neutral-1000);
+}
+
+footer.main-footer {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  padding: var(--sm-gap);
+  background-color: var(--neutral-1000);
+}
+footer.main-footer .footer-brand-block {
+  flex-grow: 1;
+  height: var(--header-height);
+  display: flex;
+  flex-flow: column nowrap;
+  justify-content: center;
+}
+footer.main-footer .footer-brand-block .brand-name,
+footer.main-footer .footer-brand-block .brand-title {
+  font-family: var(--title-fonts-family);
+  font-size: var(--normal-font-size);
+  font-weight: var(--bold-font-weight);
+  color: var(--neutral-300);
+}
+footer.main-footer .footer-brand-block .brand-title {
+  font-size: var(--small-font-size);
+  font-weight: var(--thin-font-weight);
+}
+footer.main-footer .footer-nav-items {
+  display: flex;
+  flex-flow: column nowrap;
+  gap: var(--sm-gap);
+  border-left: 1px solid var(--neutral-300);
+  padding: var(--sm-gap);
+}
+footer.main-footer .footer-nav-items .footer-nav-items-title {
+  font-size: var(--title-font-size);
+  font-weight: var(--bold-font-weight);
+  font-weight: var(--normal-font-weight);
+  color: var(--neutral-200);
+}
+footer.main-footer .footer-nav-items .footer-nav-item {
+  font-size: var(--default-font-size);
+  font-weight: var(--normal-font-weight);
+  color: var(--neutral-300);
+}
+footer.main-footer .footer-notes {
+  flex: 1 0 100%;
+  display: flex;
+  flex-flow: row wrap;
+  gap: var(--sm-gap);
+  font-family: var(--default-fonts-family);
+  font-size: var(--small-font-size);
+  font-weight: var(--normal-font-weight);
+  color: var(--neutral-300);
+}
+footer.main-footer .footer-notes .cookies-notes {
+  flex: 1 0 100%;
 }
 
 section.home-section .section-content .photo-area {
@@ -639,7 +750,7 @@ section.home-section .section-content .photo-area .photo-container {
   width: clamp(200px, 100%, 100%);
   grid-area: photo;
   background-color: aqua;
-  background-image: url("./../../images/andresborrelli.png");
+  background-image: url("./../../images/x");
   background-origin: border-box;
   background-repeat: no-repeat;
   background-position: center center;

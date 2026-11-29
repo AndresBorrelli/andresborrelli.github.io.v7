@@ -31,7 +31,7 @@ window.addEventListener('load', function (e) {
 
     mainNav = this.document.querySelector('#main_nav');
 
-    _navItems = document.getElementById('nav_items');
+    _navItems = document.querySelectorAll('.nav-item');
 
     sectionsObserver();
 
@@ -66,6 +66,7 @@ function sectionObserved(entries, observer) {
             _navItems[i].classList.remove('active');
         }
         const activeLink = document.querySelector(`.nav-item[href="#${section.id}"]`);
+
         if (activeLink) {
             activeLink.classList.add("active");
         }

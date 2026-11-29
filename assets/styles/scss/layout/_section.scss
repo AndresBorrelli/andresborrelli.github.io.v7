@@ -4,6 +4,43 @@
 @use './../abstracts/mixins/media-queries' as *;
 //------------------------------------------------------------------------------
 section.main-section {
-    scroll-margin-top: var(--header-height);
+    padding: var(--header-height) var(--sm-gap) 0 var(--sm-gap);
+    min-height: 100svh;
+    .section-header {
+        display: flex;
+        flex-flow: row wrap;
+        justify-content: space-between;
+        align-items: center;
+        .section-title {
+            font-family: var(--title-font-family);
+            font-size: var(--larger-font-size);
+            font-weight: var(--bold-font-weight);
+            color: var(--neutral-1300);
+            display: flex;
+            align-items: center;
+            gap: var(--sm-gap);
+            &:before {
+                content: ' ';
+                height: 1.4em;
+                width: 6px;
+                background-color: var(--accent-700);
+                border-radius: 3px;
+            }
+        }
+        .section-kicker {
+            font-family: var(--code-font-family);
+            font-size: var(--normal-font-size);
+            font-weight: var(--thin-font-weight);
+            color: var(--neutral-800);
+        }
+        .section-deck {
+            flex: 1 0 100%;
+            justify-self: end;
+            font-family: var(--code-font-family);
+            font-size: var(--small-font-size);
+            font-weight: var(--thin-font-weight);
+            color: var(--neutral-1000);
+        }        
+    }
 }
 //------------------------------------------------------------------------------

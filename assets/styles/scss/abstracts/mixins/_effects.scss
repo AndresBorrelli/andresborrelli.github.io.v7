@@ -24,3 +24,17 @@
     }
 }
 //------------------------------------------------------------------------------
+@mixin left-dotted {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    &:before {
+        content: ' ';
+        display: inline-block;
+        height: 8px;
+        width: 8px;
+        border-radius: 50%;
+        background-color: red;
+    }
+}
+//------------------------------------------------------------------------------
