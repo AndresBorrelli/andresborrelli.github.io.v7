@@ -4,7 +4,10 @@
 @use './../abstracts/mixins/media-queries' as *;
 //------------------------------------------------------------------------------
 section.main-section {
-    padding: var(--header-height) var(--sm-gap) 0 var(--sm-gap);
+    padding-top: var(--header-height); 
+    padding-right: var(--sm-gap);
+    padding-bottom: var(--sm-gap);
+    padding-left: var(--sm-gap);
     min-height: 100svh;
     .section-header {
         display: flex;
@@ -28,10 +31,13 @@ section.main-section {
             }
         }
         .section-kicker {
+            display: flex;
+            align-items: center;
             font-family: var(--code-font-family);
             font-size: var(--normal-font-size);
             font-weight: var(--thin-font-weight);
-            color: var(--neutral-800);
+            padding: .25em;
+            color: var(--neutral-1000);
         }
         .section-deck {
             flex: 1 0 100%;
@@ -39,7 +45,7 @@ section.main-section {
             font-family: var(--code-font-family);
             font-size: var(--small-font-size);
             font-weight: var(--thin-font-weight);
-            color: var(--neutral-1000);
+            color: var(--neutral-1300);
         }        
     }
 }

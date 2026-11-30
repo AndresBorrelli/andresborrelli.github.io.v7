@@ -2,12 +2,72 @@
 // Estilos para sección Habilidades
 //------------------------------------------------------------------------------
 @use './../abstracts/mixins/media-queries' as *;
+@use './../abstracts/mixins/effects' as *;
+
 //------------------------------------------------------------------------------
 section.skills-section {
+    display: flex;
+    flex-flow: column nowrap;
+    gap: var(--md-gap);
+    background-color: var(--base-100);
+    .section-content {
+        .cards-group {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: var(--md-gap);
+            .card {
+                flex-shrink: 1;
+                display: flex;
+                flex-flow: column nowrap;
+                gap: var(--md-gap);
+                background-color: var(--base-300);
+                border-radius: var(--md-border-radius);
+                padding: var(--sm-gap);
+                @include shadowed;
 
+                .card-title {
+                    font-family: var(--title-font-family);
+                    font-size: var(--large-font-size);
+                    font-weight: var(--thin-font-weight);
+                    color: var(--neutral-1500);
+                    border-bottom: 1px solid var(--neutral-1500);
+                }
+
+                .sub-cards-group {
+                    display: grid;
+                    grid-template-columns: 1fr;
+                    gap: var(--md-gap);
+                    .sub-card {
+                        display: flex;
+                        flex-flow: column nowrap;
+                        .sub-card-title {
+                            font-family: var(--title-font-family);
+                            font-size: var(--default-font-size);
+                            font-weight: var(--bold-font-weight);
+                            color: var(--neutral-1500);
+                            border-bottom: 1px solid var(--neutral-500);
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+//------------------------------------------------------------------------------
+@include mq('desktop', 'short-wide') {
+    section.skills-section {
+        .sub-cards-group {
+            grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        }
+    }
 }
 //------------------------------------------------------------------------------
-section.skills-section {
-    
+@include mq('desktop-lg') {
+    section.skills-section {
+        .sub-cards-group {
+            grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        }
+    }
 }
 //------------------------------------------------------------------------------

@@ -2,13 +2,48 @@
 // Estilos para sección Contacto
 //------------------------------------------------------------------------------
 @use './../abstracts/mixins/media-queries' as *;
+
 //------------------------------------------------------------------------------
 section.contact-section {
+    display: flex;
+    flex-flow: column nowrap;
 
+    .section-content {
+        display: flex;
+        flex-flow: column nowrap;
+        justify-content: space-between;
+        gap: var(--sm-gap);
+        .contact-deck {
+            flex: 0 0 auto;
+        }
+        .contact-form {
+            background-color: var(--base-300);
+            padding: var(--sm-gap);
+            border-radius: var(--md-border-radius);
+            .send {
+                background-color: var(--accent-700);
+                color: var(--base-300);
+            }
+            .reset {
+                background-color: var(--base-700);
+                color: var(--base-300);
+            }
+        }
+    }
 }
 //------------------------------------------------------------------------------
-section.contact-section {
-    
+@include mq('desktop', 'short-wide') {
+    section.contact-section {
+        .section-content {
+            flex-flow: row wrap;
+        }
+    }
 }
 //------------------------------------------------------------------------------
+@include mq('desktop-lg') {
+        .section-content {
 
+        }
+}
+
+//------------------------------------------------------------------------------

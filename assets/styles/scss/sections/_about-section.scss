@@ -2,12 +2,81 @@
 // Estilos para sección Sobre Mí
 //------------------------------------------------------------------------------
 @use './../abstracts/mixins/media-queries' as *;
+@use './../abstracts/mixins/effects' as *;
 //------------------------------------------------------------------------------
 section.about-section {
-
+    display: flex;
+    flex-flow: column nowrap;
+    gap: var(--md-gap);
+    background-color: var(--base-300);
+    .section-content {
+        display: flex;
+        flex-flow: row wrap;
+        gap: var(--sm-gap);
+        .section-paragraph {
+            background-color: var(--base-100);
+            border-radius: var(--md-border-radius);
+            padding: var(--sm-gap);
+            font-family: var(--default-font-family);
+            //font-size: var(--medium-font-size);
+            font-weight: var(--thin-font-weight);
+            color: var(--neutral-1500);            
+        }
+        .cards-group {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: var(--md-gap);            
+            .card {
+                flex-shrink: 1;
+                display: flex;
+                flex-flow: column nowrap;
+                gap: var(--md-gap);
+                background-color: var(--base-100);
+                border-radius: var(--md-border-radius);
+                padding: var(--sm-gap);
+                @include shadowed;              
+                .card-title {
+                    font-family: var(--title-font-family);
+                    font-size: var(--large-font-size);
+                    font-weight: var(--thin-font-weight);
+                    color: var(--neutral-1500);
+                    border-bottom: 1px solid var(--neutral-500);   
+                }
+                .card-content {
+                    flex-grow: 1;
+                    font-family: var(--default-font-family);
+                    font-size: var(--default-font-size);
+                    font-weight: var(--normal-font-weight);
+                    color: var(--neutral-1500); 
+                }
+                .card-footer {
+                    font-family: var(--code-font-family);
+                    font-size: var(--small-font-size);
+                    font-weight: var(--bold-font-weight);
+                    color: var(--accent-700); 
+                    padding: var(--xs-gap);                    
+                    background-color: var(--neutral-200);
+                    border: 1px solid var(--neutral-600);
+                    border-radius: var(--sm-border-radius);
+                }
+            }
+        }
+    }
 }
 //------------------------------------------------------------------------------
-section.about-section {
-    
+@include mq('desktop', 'short-wide') {
+    section.about-section {
+        .cards-group {
+            grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        }
+    }
+}
+//------------------------------------------------------------------------------
+@include mq('desktop-lg') {
+    section.about-section {
+        .cards-group {
+            grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        }
+    }
 }
 //------------------------------------------------------------------------------

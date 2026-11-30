@@ -5,10 +5,89 @@
 @use './../abstracts/mixins/effects' as *;
 //------------------------------------------------------------------------------
 section.jobs-section {
+    display: flex;
+    flex-flow: column nowrap;
+    gap: var(--md-gap);
+    background-color: var(--base-300);
+    .section-content {
+        display: grid;
+        grid-template-columns: 1fr;
+        .job-card {
+            background-color: var(--base-100);
+            border-radius: var(--md-border-radius);
+            padding: var(--sm-gap);
+            .job-header {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: space-between;
+                align-items: center;
+                .job-title {
+                    order: 4;
+                    flex: 1 0 100%;
+                    font-family: var(--title-font-family);
+                    font-size: var(--large-font-size);
+                    font-weight: var(--bold-font-weight);
+                    color: var(--neutral-1300);                    
+                }
+                .job-employer {
+                    order: 3;
+                    flex: 1 0 100%;
+                    font-family: var(--title-font-family);
+                    font-size: var(--larger-font-size);
+                    font-weight: var(--bold-font-weight);
+                    color: var(--neutral-1300);
+                }
+                .job-location {
+                    order: 2;
+                }
+                .job-period {
+                    order: 1;
+                    background-color: var(--accent-700);
+                    font-family: var(--title-font-family);
+                    font-size: var(--defaul-font-size);
+                    font-weight: var(--bold-font-weight);
+                    color: var(--neutral-100);
+                    padding: var(--xs-gap);
+                    border-radius: var(--standard-border-radius);
+                }
+            }
+            .job-sub-cards {
+                display: grid;
+                grid-template-columns: 1fr;
+            }
+            .job-standings {
+                display: flex;
+                flex-wrap: wrap;
+                gap: var(--sm-gap);
+                .job-standing {
+                    background-color: var(--neutral-400);
+                    border-radius: var(--standard-border-radius);
+                    font-family: var(--code-font-family);
+                    font-weight: var(--bold-font-weight);
+                    font-size: var(--small-font-size);
+                    padding: var(--xs-gap);
+                    color: var(--accent-700);
+                    border: 1px solid var(--neutral-900);
+                }
 
+            }
+        }
+    }
 }
 //------------------------------------------------------------------------------
-section.jobs-section {
-
+@include mq('desktop', 'short-wide') {
+    section.jobs-section {
+        .job-sub-cards {
+            grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        }
+    }
+}
+//------------------------------------------------------------------------------
+@include mq('desktop-lg') {
+    section.jobs-section {
+        .job-sub-cards {
+            grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        }
+    }
 }
 //------------------------------------------------------------------------------
